@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>講義ノート by Gemini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="gemini-app-container">
+        <header class="gemini-header">
+            <div class="header-left">
+                <span class="gemini-logo">✦</span> <h1>講義ノート</h1>
+            </div>
+            <button id="settings-btn" class="icon-btn-gemini" aria-label="設定">
+                <svg viewBox="0 0 24 24"><path d="M13.85 22.25h-3.7c-.74 0-1.36-.54-1.45-1.27l-.27-1.89c-.27-.14-.53-.29-.79-.46l-1.8.72c-.69.26-1.48-.03-1.82-.69l-1.85-3.2c-.34-.66-.17-1.48.39-1.95l1.52-1.19c-.01-.15-.02-.3-.02-.45s.01-.3.02-.45L2.56 10.23c-.56-.47-.73-1.29-.39-1.95l1.85-3.2c.34-.66 1.13-.95 1.82-.69l1.8.72c.26-.17.52-.32.79-.46l.27-1.89c.09-.73.71-1.27 1.45-1.27h3.7c.74 0 1.36.54 1.45 1.27l.27 1.89c.27.14.53.29.79.46l1.8-.72c.69-.26 1.48.03 1.82.69l1.85 3.2c.34.66.17 1.48-.39 1.95l-1.52 1.19c.01.15.02.3.02.45s-.01.3-.02.45l1.52 1.19c.56.47.73 1.29.39 1.95l-1.85 3.2c-.34.66-1.13.95-1.82.69l-1.8-.72c-.26.17-.52.32-.79.46l-.27 1.89c-.09.73-.71 1.27-1.45 1.27zM12 15.5c1.93 0 3.5-1.57 3.5-3.5s-1.57-3.5-3.5-3.5-3.5 1.57-3.5 3.5 1.57 3.5 3.5 3.5z"/></svg>
+            </button>
+        </header>
+
+        <section class="gemini-input-section">
+            <div class="prompt-box">
+                <input type="text" id="lecture-name" class="gemini-text-input" placeholder="講義名を入力 (例: ソフトウェア工学)">
+                
+                <div class="action-bar">
+                    <label for="audio-file" class="gemini-file-label">
+                        <span class="upload-icon-gemini">📁</span>
+                        <span class="upload-text-gemini">音声を選択</span>
+                        <input type="file" id="audio-file" accept="audio/*" required>
+                    </label>
+                    
+                    <button type="button" class="gemini-execute-btn" id="execute-btn">生成</button>
+                </div>
+            </div>
+            <div id="file-status" class="file-status-gemini hidden"></div>
+        </section>
+
+        <section class="gemini-result-section hidden" id="result-section">
+            <div class="gemini-card">
+                <div class="card-header-gemini">
+                    <span class="card-icon-gemini">💡</span>
+                    <h3>要点</h3>
+                    <button class="copy-btn-gemini" aria-label="コピー">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0 1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    </button>
+                </div>
+                <div class="result-content-gemini" id="result-points">
+                    <p class="placeholder-text-gemini">ここに講義の要点が表示されます</p>
+                </div>
+            </div>
+
+            <div class="gemini-card">
+                <div class="card-header-gemini">
+                    <span class="card-icon-gemini">📝</span>
+                    <h3>要約</h3>
+                    <button class="copy-btn-gemini" aria-label="コピー">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0 1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    </button>
+                </div>
+                <div class="result-content-gemini" id="result-summary">
+                    <p class="placeholder-text-gemini">ここに講義全体の要約が表示されます</p>
+                </div>
+            </div>
+
+            <div class="gemini-card transcript-card">
+                <div class="card-header-gemini">
+                    <span class="card-icon-gemini">🎤</span>
+                    <h3>文字起こし</h3>
+                    <button class="copy-btn-gemini" aria-label="コピー">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0 1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    </button>
+                </div>
+                <div class="result-content-gemini scrollable-gemini" id="result-transcript">
+                    <p class="placeholder-text-gemini">ここに文字起こしの全文が表示されます</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="api-modal" class="modal-gemini hidden">
+        <div class="modal-content-gemini">
+            <h2>Gemini APIキーの設定</h2>
+            <p class="modal-desc-gemini">アプリを利用するにはGemini APIキーが必要です。<br>キーはお使いのブラウザにのみ保存されます。</p>
+            <input type="password" id="api-key-input" class="gemini-text-inputモーダル用" placeholder="AIzaSy...">
+            <div class="modal-actions-gemini">
+                <button id="close-modal-btn" class="gemini-btn-secondary">キャンセル</button>
+                <button id="save-key-btn" class="gemini-btn-primary">保存して始める</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

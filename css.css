@@ -1,0 +1,358 @@
+/* ==========================================
+   基本設定・リセット
+========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --gemini-bg-color: #f8f9fa; /* 薄いグレーの背景 */
+    --gemini-container-bg: #ffffff; /* メインエリアは白 */
+    --gemini-text-primary: #1f1f1f;
+    --gemini-text-secondary: #474747;
+    --gemini-border-color: #dadce0;
+    /* Geminiの特徴的なグラデーションアクセント */
+    --gemini-gradient: linear-gradient(90deg, #4285F4 0%, #9B72F3 50%, #E87A90 100%);
+    --gemini-blue: #1A73E8;
+    --gemini-blue-hover: #e8f0fe;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+}
+
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--gemini-bg-color);
+    color: var(--gemini-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; 
+}
+
+/* ==========================================
+   メインコンテナ
+========================================== */
+.gemini-app-container {
+    width: 100%;
+    max-width: 600px; /* スマホ幅を維持 */
+    margin: 0 auto;
+    background-color: var(--gemini-container-bg);
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   ヘッダー (Gemini風)
+========================================== */
+.gemini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gemini-border-color);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gemini-logo {
+    font-size: 24px;
+    background: var(--gemini-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; /* テキストを透明にしてグラデーションを表示 */
+}
+
+.gemini-header h1 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.icon-btn-gemini {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.icon-btn-gemini:hover {
+    background-color: #f1f3f4;
+}
+
+.icon-btn-gemini svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--gemini-text-secondary);
+}
+
+/* ==========================================
+   入力セクション (プロンプト風)
+========================================== */
+.gemini-input-section {
+    margin-bottom: 32px;
+}
+
+/* Geminiの入力欄のような囲み枠 */
+.prompt-box {
+    border: 1px solid var(--gemini-border-color);
+    border-radius: 28px; /* pill型 */
+    padding: 8px 16px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.prompt-box:focus-within {
+    border-color: #c4c7c5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 講義名入力欄 */
+.gemini-text-input {
+    width: 100%;
+    padding: 12px 8px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+/* アクションバー (ファイル選択と生成ボタン) */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f3f4;
+}
+
+/* ファイル選択ボタン (Geminiのアタッチアイコン風) */
+.gemini-file-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.gemini-file-label:hover {
+    background-color: var(--gemini-blue-hover);
+}
+
+.gemini-file-label input[type="file"] {
+    display: none; /* 実際のinputは隠す */
+}
+
+.upload-icon-gemini { font-size: 18px; }
+.upload-text-gemini {
+    font-size: 14px;
+    color: var(--gemini-blue);
+    font-weight: 500;
+}
+
+/* ファイル名表示エリア */
+.file-status-gemini {
+    font-size: 12px;
+    color: var(--gemini-text-secondary);
+    margin-top: 12px;
+    margin-left: 24px;
+    font-style: italic;
+}
+
+/* 実行ボタン (pill型、青) */
+.gemini-execute-btn {
+    padding: 10px 24px;
+    background-color: var(--gemini-blue);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.gemini-execute-btn:hover {
+    background-color: #185abc;
+}
+
+.gemini-execute-btn:disabled {
+    background-color: #c4c7c5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   結果表示エリア
+========================================== */
+.gemini-result-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+/* cleanなカードデザイン */
+.gemini-card {
+    background: #fff;
+    border: 1px solid var(--gemini-border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.gemini-card:hover {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* カードのヘッダー */
+.card-header-gemini {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.card-icon-gemini { font-size: 18px; }
+
+.card-header-gemini h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gemini-text-primary);
+    flex-grow: 1;
+}
+
+/* コピーボタン (アイコンのみ) */
+.copy-btn-gemini {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.copy-btn-gemini:hover { background-color: #f1f3f4; }
+.copy-btn-gemini svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--gemini-text-secondary);
+}
+
+/* コピー完了時のスタイル (JSで制御) */
+.copy-btn-gemini.copied svg {
+    fill: var(--gemini-blue);
+}
+
+/* カードのコンテンツエリア */
+.result-content-gemini {
+    padding: 20px;
+    font-size: 15px;
+    color: var(--gemini-text-primary);
+}
+
+/* プレースホルダーテキスト */
+.placeholder-text-gemini {
+    color: #aaaaaa;
+    text-align: center;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* 文字起こし用のスクロールエリア */
+.scrollable-gemini {
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #fafafa; /* ほんのりグレー */
+    padding: 16px;
+}
+
+/* ==========================================
+   モーダル (APIキー入力)
+========================================== */
+.modal-gemini {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content-gemini {
+    background: #fff;
+    padding: 32px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 440px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-content-gemini h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.modal-desc-gemini {
+    font-size: 14px;
+    color: var(--gemini-text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* モーダル内のテキスト入力欄 */
+.gemini-text-inputモーダル用 {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--gemini-border-color);
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+.gemini-text-inputモーダル用:focus {
+    outline: none;
+    border-color: var(--gemini-blue);
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.modal-actions-gemini {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-actions-gemini button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+}
+
+.gemini-btn-secondary { background-color: #f1f3f4; color: var(--gemini-text-primary); }
+.gemini-btn-secondary:hover { background-color: #e8eaed; }
+
+.gemini-btn-primary { background-color: var(--gemini-blue); color: #fff; }
+.gemini-btn-primary:hover { background-color: #185abc; }
+
+/* 共通ユーティリティ */
+.hidden { display: none !important; }
